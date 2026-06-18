@@ -1,0 +1,34 @@
+server:
+  port: 0
+
+logging:
+  level:
+    # Logger 이름 작성
+    # Logger의 이름이 Package인 경우 
+    # 해당 Package아래의 모든 클래스가 실행될 때, 로그를 기록한다.
+    com.example.userservice.client: DEBUG
+  
+spring:
+  application:
+    name: user-service
+  datasource:
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    url: jdbc:oracle:thin:@oracle:1522:XE
+    username: SHOP_USERS
+    password: shopUsers1234
+
+
+mybatis:
+  config-location: classpath:mybatis/mybatis-config.xml
+  mapper-locations: classpath:com/example/userservice/**/mapper/*Mapper.xml
+  type-aliases-package: com.example.userservice.vo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+        - health
+        - beans
+        - refresh
+        - info

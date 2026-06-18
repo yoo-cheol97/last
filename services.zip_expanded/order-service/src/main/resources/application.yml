@@ -1,0 +1,31 @@
+server:
+  port: 0
+
+logging:
+  level:
+    com.example.orderservice.client: DEBUG
+  
+spring:
+  application:
+    name: order-service
+  datasource:
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    url: jdbc:oracle:thin:@oracle:1522:XE
+    username: SHOP_ORDERS
+    password: shopOrders1234
+
+mybatis:
+  config-location: classpath:mybatis/mybatis-config.xml
+  mapper-locations: classpath:com/example/orderservice/**/mapper/*Mapper.xml
+  type-aliases-package: com.example.orderservice.vo
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+        - health
+        - beans
+        - refresh
+        - info

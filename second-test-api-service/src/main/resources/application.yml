@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: second-test-api-service
+    
+server:
+  port: 8082
+
